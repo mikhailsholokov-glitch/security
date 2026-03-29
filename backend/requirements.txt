@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pydantic
+python-nmap
+httpx
+sqlalchemy>=2.0
+asyncpg
+python-dotenv
+python-Wappalyzer
+dnspython
+python-whois
+beautifulsoup4
+semgrep
+androguard
+python-multipart
+aiofiles

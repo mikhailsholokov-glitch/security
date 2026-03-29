@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: sequre-backend
+    ports:
+      - "8000:8000"
+    networks:
+      - sequre-network
+    # nmap için host ağına erişim gerekebilir (port tarama)
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://sequre:pass123@db:5432/sequredb
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15-alpine
+    container_name: sequre-db
+    environment:
+      POSTGRES_USER: sequre
+      POSTGRES_PASSWORD: pass123
+      POSTGRES_DB: sequredb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sequre-network
+
+  frontend:
+    build: ./frontend
+    container_name: sequre-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - sequre-network
+
+networks:
+  sequre-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
